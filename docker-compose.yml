@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./outputs:/app/outputs
+
+  # MCP servers (optional — uncomment to run as separate processes)
+  # mcp-cn:
+  #   build: .
+  #   command: python -m mcp_servers.cn_market.server
+  #   env_file:
+  #     - .env
+  #
+  # mcp-de:
+  #   build: .
+  #   command: python -m mcp_servers.de_market.server
+  #   env_file:
+  #     - .env

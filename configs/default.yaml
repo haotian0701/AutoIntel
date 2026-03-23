@@ -1,0 +1,32 @@
+# LangGraph / LangSmith configuration
+# Used for tracing and observability
+
+tracing:
+  enabled: true
+  project: "crossmarket-intel"
+  tags:
+    - "trilingual"
+    - "automotive"
+    - "multi-agent"
+
+# Model routing defaults (can be overridden via env vars)
+models:
+  orchestrator: "deepseek/deepseek-r1:free"
+  researcher: "deepseek/deepseek-r1:free"
+  synthesizer: "deepseek/deepseek-r1:free"
+  reviewer: "deepseek/deepseek-r1:free"
+  writer: "deepseek/deepseek-r1:free"
+
+# Research parameters
+research:
+  max_search_results_per_query: 8
+  max_research_iterations: 3
+  conflict_threshold: 0.3
+  parallel_researchers: true
+
+# Report defaults
+report:
+  default_language: "en"
+  include_entity_glossary: true
+  include_methodology: true
+  max_sections: 8
